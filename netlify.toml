@@ -1,0 +1,16 @@
+# Configuración para publicar en Netlify
+
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# La app es de una sola página: cualquier dirección (/tienda, /carrito, /mis-pedidos...)
+# debe cargar index.html y dejar que React Router muestre la pantalla correcta.
+# Sin esto, recargar la página en /tienda daría "Page not found".
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

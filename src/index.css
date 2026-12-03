@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Tailwind v4: el modo oscuro se activa cuando <html> tiene la clase "dark" (lo maneja TemaContext) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta propia de PawStore. Tailwind crea clases a partir de estos nombres:
+   bg-marca-500, text-marca-700, border-marca-200, etc. */
+@theme {
+  --color-marca-50: #fff4ec;
+  --color-marca-100: #ffe4d1;
+  --color-marca-200: #ffc9a3;
+  --color-marca-400: #f58f4f;
+  --color-marca-500: #e8743b;
+  --color-marca-600: #cf5c26;
+  --color-marca-700: #a8461c;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-800 antialiased;
+  }
+  .dark body {
+    @apply bg-stone-950 text-stone-100;
+  }
+}
